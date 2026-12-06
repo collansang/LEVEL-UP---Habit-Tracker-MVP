@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102B24">
+  <meta name="description" content="LEVEL UP — a calm, focused habit tracker for small habits and stronger futures.">
+  <title>LEVEL UP — Habit Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23102B24'/%3E%3Cpath d='M8 22l6-6 4 4 7-8' fill='none' stroke='%23B9E769' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 12h5v5' fill='none' stroke='%23B9E769' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-logo" viewBox="0 0 24 24">
+      <path d="M4.5 17.5 10 12l3.2 3.2L20 7.8"/>
+      <path d="M14.5 7.8H20v5.5"/>
+    </symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24">
+      <path d="m3.5 10.7 8.5-7.2 8.5 7.2v8.1a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-8.1Z"/>
+      <path d="M9.2 20.8v-6.1h5.6v6.1"/>
+    </symbol>
+    <symbol id="icon-habits" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+      <path d="m8 12.2 2.6 2.6 5.6-5.7"/>
+    </symbol>
+    <symbol id="icon-progress" viewBox="0 0 24 24">
+      <path d="M4.5 20V13"/>
+      <path d="M12 20V4.5"/>
+      <path d="M19.5 20v-9.5"/>
+      <path d="M2.8 20h18.4"/>
+    </symbol>
+    <symbol id="icon-challenges" viewBox="0 0 24 24">
+      <path d="M7 4h10v4.5a5 5 0 0 1-10 0V4Z"/>
+      <path d="M7 5.5H4v2a3.5 3.5 0 0 0 3.5 3.5"/>
+      <path d="M17 5.5h3v2a3.5 3.5 0 0 1-3.5 3.5"/>
+      <path d="M12 13.5V17"/>
+      <path d="M8.5 20.5h7"/>
+      <path d="M10 17h4v3.5h-4z"/>
+    </symbol>
+    <symbol id="icon-profile" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 14 18 9Z"/>
+      <path d="M9.7 19.5a2.6 2.6 0 0 0 4.6 0"/>
+    </symbol>
+    <symbol id="icon-flame" viewBox="0 0 24 24">
+      <path d="M12 21c3.6 0 6.3-2.4 6.3-5.9 0-2.6-1.5-4.9-3.6-7-.4 2-1.2 3-2.3 3.7.1-3.1-1.4-5.6-3.1-7.2.1 4.3-3.6 6.4-3.6 10.5C5.7 18.6 8.4 21 12 21Z"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9"/>
+    </symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <circle cx="12" cy="12" r="4.7"/>
+      <circle cx="12" cy="12" r="1" class="icon-fill"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M3.5 5.5A2.5 2.5 0 0 1 6 3h5v16H6a2.5 2.5 0 0 0-2.5 2V5.5Z"/>
+      <path d="M20.5 5.5A2.5 2.5 0 0 0 18 3h-5v16h5a2.5 2.5 0 0 1 2.5 2V5.5Z"/>
+    </symbol>
+    <symbol id="icon-droplet" viewBox="0 0 24 24">
+      <path d="M12 3.2S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3.2 12 3.2Z"/>
+      <path d="M9 14.8a3 3 0 0 0 2 2.8"/>
+    </symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20.5 3.5C12 3.5 5 7.6 5 14a4.5 4.5 0 0 0 4.5 4.5c6.5 0 10.5-7 11-15Z"/>
+      <path d="M3.5 20.5c2.2-4.7 5.5-7.2 9.5-9"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/>
+    </symbol>
+    <symbol id="icon-activity" viewBox="0 0 24 24">
+      <path d="M3 12h4.2l2.1-5.2 4.2 10.4 2.2-5.2H21"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7v5.3l3.2 1.8"/>
+    </symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24">
+      <path d="M12 2.8c.6 5.2 3.6 8.2 8.8 8.8-5.2.6-8.2 3.6-8.8 8.8-.6-5.2-3.6-8.2-8.8-8.8 5.2-.6 8.2-3.6 8.8-8.8Z"/>
+      <path d="M19 16.4c.2 1.5 1 2.3 2.5 2.5-1.5.2-2.3 1-2.5 2.5-.2-1.5-1-2.3-2.5-2.5 1.5-.2 2.3-1 2.5-2.5Z"/>
+    </symbol>
+    <symbol id="icon-trend" viewBox="0 0 24 24">
+      <path d="m4 16 6-6 4 4 6-7"/>
+      <path d="M15 7h5v5"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 10a8 8 0 0 0-14.8-3L3 10"/>
+      <path d="M3 4v6h6"/>
+      <path d="M4 14a8 8 0 0 0 14.8 3L21 14"/>
+      <path d="M21 20v-6h-6"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24">
+      <circle cx="5" cy="12" r="1.3" class="icon-fill"/>
+      <circle cx="12" cy="12" r="1.3" class="icon-fill"/>
+      <circle cx="19" cy="12" r="1.3" class="icon-fill"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M4 20h4.4L20 8.4a2.1 2.1 0 0 0-3-3L5.5 16.9 4 20Z"/>
+      <path d="m14.6 6.8 2.9 2.9"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <path d="M9 5v14M15 5v14"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M7 5.5 19 12 7 18.5v-13Z"/>
+    </symbol>
+    <symbol id="icon-archive" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="4.4" rx="1.5"/>
+      <path d="M5 9.4V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.4"/>
+      <path d="M10 13.4h4"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 6.5h16"/>
+      <path d="M9 6.5v-2h6v2"/>
+      <path d="M6 6.5 6.8 19a1.7 1.7 0 0 0 1.7 1.6h7a1.7 1.7 0 0 0 1.7-1.6L18 6.5"/>
+      <path d="M10 10.5v6M14 10.5v6"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <!-- Desktop sidebar -->
+    <aside class="sidebar" aria-label="Sidebar">
+      <a class="brand brand--sidebar" href="#dashboard" data-nav="Dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon"><use href="#icon-logo"></use></svg>
+        </span>
+        <span class="brand-word">LEVEL UP</span>
+      </a>
+
+      <div class="sidebar-nav-wrap">
+        <p class="nav-label">Your workspace</p>
+        <nav class="side-nav" aria-label="Primary">
+          <a class="nav-item is-active" href="#dashboard" data-nav="Dashboard" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-item" href="#habits-card" data-nav="My Habits">
+            <svg class="icon" aria-hidden="true"><use href="#icon-habits"></use></svg>
+            <span>My Habits</span>
+            <span class="nav-count" id="nav-habit-count">6</span>
+          </a>
+          <a class="nav-item" href="#weekly-card" data-nav="Progress">
+            <svg class="icon" aria-hidden="true"><use href="#icon-progress"></use></svg>
+            <span>Progress</span>
+          </a>
+          <a class="nav-item" href="#challenges" data-nav="Challenges">
+            <svg class="icon" aria-hidden="true"><use href="#icon-challenges"></use></svg>
+            <span>Challenges</span>
+            <span class="nav-dot" aria-hidden="true"></span>
+          </a>
+          <a class="nav-item" href="#profile" data-nav="Profile">
+            <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <section class="side-challenge" id="challenges" aria-labelledby="challenge-title">
+          <div class="side-challenge-top">
+            <span class="side-label">7-day challenge</span>
+            <span class="side-challenge-count">4 / 7</span>
+          </div>
+          <div class="side-challenge-heading">
+            <h2 id="challenge-title">Digital sunset</h2>
+            <span class="side-challenge-icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-moon"></use></svg>
+            </span>
+          </div>
+          <p>Phone away by 10pm. Let your mind wind down.</p>
+          <div class="challenge-track" role="progressbar" aria-label="Digital sunset challenge progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="4">
+            <span style="width: 57%"></span>
+          </div>
+        </section>
+
+        <a class="sidebar-profile" id="profile" href="#profile" data-nav="Profile">
+          <span class="avatar avatar--small" aria-hidden="true">MC</span>
+          <span class="profile-copy">
+            <strong>Maya Chen</strong>
+            <span>Level 4 <i aria-hidden="true">·</i> 1,240 XP</span>
+          </span>
+          <span class="profile-level" aria-hidden="true">04</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <!-- Mobile top bar -->
+      <header class="mobile-topbar">
+        <a class="brand brand--mobile" href="#dashboard" data-nav="Dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-logo"></use></svg>
+          </span>
+          <span class="brand-word">LEVEL UP</span>
+        </a>
+        <div class="mobile-topbar-actions">
+          <button class="icon-button js-notifications" type="button" aria-label="Notifications">
+            <svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <a class="avatar avatar--topbar avatar--link" href="#profile" data-nav="Profile" aria-label="Open profile for Maya Chen">MC</a>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <header class="page-header" id="dashboard">
+          <div class="welcome-block">
+            <div class="date-row">
+              <time class="date-label" id="current-date">Sunday, 6 December</time>
+              <span class="date-divider" aria-hidden="true"></span>
+              <span class="week-label" id="week-number">Week 49</span>
+              <span class="mobile-streak">
+                <svg class="icon" aria-hidden="true"><use href="#icon-flame"></use></svg>
+                <strong>12</strong> day streak
+              </span>
+            </div>
+            <h1><span id="greeting">Good morning</span>, Maya<span class="accent-dot">.</span></h1>
+            <p class="tagline">Small habits. Better days. Stronger futures.</p>
+          </div>
+
+          <div class="header-actions">
+            <button class="streak-pill js-streak" type="button" aria-label="12 day streak">
+              <span class="streak-icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-flame"></use></svg>
+              </span>
+              <span class="streak-copy"><strong>12</strong><span>day streak</span></span>
+            </button>
+            <button class="icon-button js-notifications" type="button" aria-label="Notifications">
+              <svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg>
+              <span class="notification-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-primary">
+            <!-- Daily progress -->
+            <section class="card progress-card" aria-labelledby="daily-progress-title">
+              <span class="progress-bloom" aria-hidden="true"></span>
+              <div class="progress-content">
+                <div class="progress-copy">
+                  <p class="eyebrow"><span class="eyebrow-dot"></span>Daily progress</p>
+                  <h2 id="daily-progress-title">You're building momentum.</h2>
+                  <p class="progress-message" id="progress-message">4 of 6 habits complete. One more win to hit your daily goal.</p>
+                </div>
+
+                <div class="progress-orbit">
+                  <span class="orbit-dot" aria-hidden="true"></span>
+                  <div class="progress-ring" id="completion-ring" role="progressbar" aria-label="Daily habit completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67">
+                    <svg class="progress-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+                      <circle class="progress-ring-track" cx="70" cy="70" r="58"></circle>
+                      <circle class="progress-ring-fill" id="ring-fill" cx="70" cy="70" r="58" stroke-dasharray="364.42" stroke-dashoffset="364.42"></circle>
+                    </svg>
+                    <div class="progress-ring-label">
+                      <strong><span id="progress-percent">0</span><span class="percent-mark">%</span></strong>
+                      <span>complete</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="daily-goal">
+                <div class="goal-meta">
+                  <span>Daily goal</span>
+                  <span><strong id="goal-completed">4</strong> of <span id="goal-target">5</span></span>
+                </div>
+                <div class="goal-track" id="goal-track" role="progressbar" aria-label="Progress toward daily goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+                  <span class="goal-fill" id="goal-fill"></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Habit checklist -->
+            <section class="card habits-card" id="habits-card" aria-labelledby="habits-title">
+              <div class="card-heading habits-heading">
+                <div>
+                  <p class="eyebrow">Your routine</p>
+                  <h2 id="habits-title">Today's habits</h2>
+                </div>
+                <div class="habits-heading-actions">
+                  <span class="habit-count" id="habit-count">4 of 6 done</span>
+                  <button class="button button--primary" type="button" id="open-habit-dialog" aria-label="Add habit">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                    <span>Add habit</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="habit-views" id="habit-views" role="tablist" aria-label="Habit views">
+                <button class="habit-view is-active" type="button" role="tab" aria-selected="true" data-view="today">
+                  <span>Today</span>
+                  <span class="habit-view-count" data-view-count>6</span>
+                </button>
+                <button class="habit-view" type="button" role="tab" aria-selected="false" data-view="paused">
+                  <span>Paused</span>
+                  <span class="habit-view-count" data-view-count>0</span>
+                </button>
+                <button class="habit-view" type="button" role="tab" aria-selected="false" data-view="archived">
+                  <span>Archived</span>
+                  <span class="habit-view-count" data-view-count>0</span>
+                </button>
+              </div>
+
+              <ul class="habit-list" id="habit-list" aria-label="Today's habit checklist"></ul>
+
+              <div class="habits-footer">
+                <span class="habits-footer-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-leaf"></use></svg>
+                </span>
+                <p id="habits-note">Two small wins left. You're doing better than you think.</p>
+              </div>
+            </section>
+          </div>
+
+          <aside class="dashboard-secondary" aria-label="Weekly progress and motivation">
+            <!-- Weekly progress -->
+            <section class="card weekly-card" id="weekly-card" aria-labelledby="weekly-title">
+              <div class="card-heading weekly-heading">
+                <div>
+                  <p class="eyebrow">Momentum</p>
+                  <h2 id="weekly-title">Weekly progress</h2>
+                </div>
+                <span class="trend-pill" id="weekly-trend">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-trend"></use></svg>
+                  <span>+12%</span>
+                </span>
+              </div>
+
+              <p class="weekly-summary" id="weekly-summary">A 74% weekly average — up 12% from last week.</p>
+
+              <ol class="week-chart" id="week-chart" aria-label="Habit completion over the last seven days"></ol>
+
+              <div class="week-stats">
+                <div>
+                  <span>7-day average</span>
+                  <strong id="week-average">74%</strong>
+                </div>
+                <div>
+                  <span>Best day</span>
+                  <strong id="best-day">Tuesday</strong>
+                </div>
+              </div>
+            </section>
+
+            <!-- Motivation -->
+            <section class="motivation-card" aria-labelledby="motivation-title">
+              <div class="motivation-top">
+                <p class="motivation-eyebrow">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+                  <span id="motivation-title">A little reminder</span>
+                </p>
+                <button class="motivation-refresh" type="button" id="refresh-motivation" aria-label="Show another motivational message">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+                </button>
+              </div>
+              <div class="motivation-body" aria-live="polite">
+                <blockquote id="motivation-quote">“The secret isn't doing more. It's repeating the small things that matter.”</blockquote>
+                <p id="motivation-note">One more good choice today is one more vote for the person you're becoming.</p>
+              </div>
+              <div class="motivation-footer">
+                <span class="motivation-year" aria-hidden="true">LEVEL<br>UP</span>
+                <div>
+                  <span class="motivation-caption">Your future self says</span>
+                  <strong>Keep going, Maya.</strong>
+                </div>
+                <span class="motivation-arrow" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-sparkle"></use></svg>
+                </span>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile navigation -->
+  <nav class="mobile-nav" aria-label="Mobile primary navigation">
+    <a class="mobile-nav-item is-active" href="#dashboard" data-nav="Dashboard" aria-current="page">
+      <svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg>
+      <span>Dashboard</span>
+    </a>
+    <a class="mobile-nav-item" href="#habits-card" data-nav="My Habits">
+      <svg class="icon" aria-hidden="true"><use href="#icon-habits"></use></svg>
+      <span>Habits</span>
+    </a>
+    <a class="mobile-nav-item" href="#weekly-card" data-nav="Progress">
+      <svg class="icon" aria-hidden="true"><use href="#icon-progress"></use></svg>
+      <span>Progress</span>
+    </a>
+    <a class="mobile-nav-item" href="#challenges" data-nav="Challenges">
+      <svg class="icon" aria-hidden="true"><use href="#icon-challenges"></use></svg>
+      <span>Challenges</span>
+    </a>
+    <a class="mobile-nav-item" href="#profile" data-nav="Profile">
+      <svg class="icon" aria-hidden="true"><use href="#icon-profile"></use></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- Add / edit habit dialog -->
+  <dialog class="habit-dialog" id="habit-dialog" aria-labelledby="habit-dialog-title">
+    <form method="dialog" id="habit-form" novalidate>
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow" id="habit-dialog-eyebrow">New ritual</p>
+          <h2 id="habit-dialog-title">Add a habit</h2>
+          <p id="habit-dialog-subtitle">Give your future self one more thing to thank you for.</p>
+        </div>
+        <button class="icon-button icon-button--light" type="button" id="close-habit-dialog" aria-label="Close dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="form-field">
+        <label for="habit-name">Habit name</label>
+        <input type="text" id="habit-name" name="habit-name" placeholder="e.g. Practise Spanish for 10 minutes" maxlength="48" required autocomplete="off">
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="habit-category">Category</label>
+          <select id="habit-category" name="habit-category">
+            <option value="wellness">Wellness</option>
+            <option value="focus">Focus</option>
+            <option value="growth">Growth</option>
+            <option value="health">Health</option>
+            <option value="mindful">Mindful</option>
+            <option value="sleep">Sleep</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="habit-frequency">Frequency</label>
+          <select id="habit-frequency" name="habit-frequency">
+            <option value="daily">Every day</option>
+            <option value="weekdays">Weekdays</option>
+            <option value="weekends">Weekends</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="habit-time">Time <span>(optional)</span></label>
+          <input type="time" id="habit-time" name="habit-time">
+        </div>
+        <div class="form-field">
+          <label for="habit-description">Description <span>(optional)</span></label>
+          <input type="text" id="habit-description" name="habit-description" placeholder="e.g. Before my first coffee" maxlength="52" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="button button--secondary" type="button" id="cancel-habit-dialog">Cancel</button>
+        <button class="button button--primary" type="submit" id="habit-submit">
+          <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+          <span id="habit-submit-label">Add to my day</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Habit management menu -->
+  <div class="habit-menu" id="habit-menu" role="menu" aria-label="Habit actions" hidden></div>
+
+  <!-- Delete confirmation dialog -->
+  <dialog class="habit-dialog confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="confirm-body">
+      <span class="confirm-icon" aria-hidden="true">
+        <svg class="icon"><use href="#icon-trash"></use></svg>
+      </span>
+      <p class="eyebrow">Delete habit</p>
+      <h2 id="confirm-title">Delete this habit?</h2>
+      <p class="dialog-message" id="confirm-message">This habit and its completion history will be permanently removed.</p>
+      <div class="dialog-actions">
+        <button class="button button--secondary" type="button" id="cancel-delete">Keep habit</button>
+        <button class="button button--danger" type="button" id="confirm-delete">
+          <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg>
+          <span>Delete permanently</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <p class="sr-only" id="live-region" aria-live="polite"></p>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
